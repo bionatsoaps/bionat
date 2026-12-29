@@ -3,7 +3,7 @@ exports.handler = async (e) => {
   if (e.httpMethod !== 'POST') return { statusCode: 405 };
   try {
     const { cart, cust } = JSON.parse(e.body);
-    const items = Object.entries(cart).filter(([i, q]) => IDS.includes(i) && Number.isInteger(q) && q > 0 && q <= 50);
+    const items = Object.entries(cart).filter(([i, q]) => IDS.includes(i) && Number.isInteger(q) && q > 0 && q <= 100000);
     const bars = items.reduce((s, [, q]) => s + q, 0);
     const v = k => String((cust || {})[k] || '').trim().slice(0, 250);
     if (!bars || !['first','last','email','phone','address','city','state','pin'].every(v) || !/^[6-9]\d{9}$/.test(v('phone')) || !/^[1-9]\d{5}$/.test(v('pin')))
