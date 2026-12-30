@@ -1,0 +1,5 @@
+{
+  "name": "bionat",
+  "private": true,
+  "dependencies": { "nodemailer": "^7.0.11", "@netlify/blobs": "^8.2.0" }
+}
