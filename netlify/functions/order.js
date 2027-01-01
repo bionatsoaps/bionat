@@ -12,8 +12,8 @@ exports.handler = async (e) => {
     const r = await fetch('https://api.razorpay.com/v1/orders', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Basic ' + Buffer.from(key + ':' + process.env.RAZORPAY_KEY_SECRET).toString('base64') },
-      body: JSON.stringify({ amount: bars * PRICE * 100, currency: 'INR', notes: {
-        items: items.map(([i, q]) => i + ' x' + q).join(', ') + (bars >= 4 ? ' + free sample' : ''),
+      body: JSON.stringify({ amount: (Math.floor(bars / 4) * 599 + (bars % 4) * PRICE) * 100, currency: 'INR', notes: {
+        items: items.map(([i, q]) => ({sandal:'Royal Heritage',charcoal:'Charcoal',aloe:'Aloe Vera',papaya:'Papaya',rose:'Rose'})[i] + ' x' + q).join(', ') + (bars >= 4 ? ' + free sample' : ''),
         name: (v('first') + ' ' + v('last')).slice(0, 250), phone: v('phone'), email: v('email'),
         address: v('address'), landmark: v('landmark'), city: v('city'), state: v('state'), pincode: v('pin') } })
     });
