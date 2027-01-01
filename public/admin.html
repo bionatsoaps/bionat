@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>BioNat order updates</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:460px;margin:24px auto;padding:0 16px;background:#FAF7F2;color:#231F1D}input,select,button{width:100%;box-sizing:border-box;font:inherit;padding:11px;margin:6px 0;border-radius:12px;border:1px solid #b08d57}button{background:#B08D57;font-weight:600}</style></head><body>
+<h2>Update an order</h2><input id="pw" type="password" placeholder="Admin password"><input id="id" placeholder="Order ID (order_...)"><button id="find">Show order</button>
+<select id="st"><option>Order received</option><option>Packed</option><option>Dispatched</option><option>Delivered</option></select><input id="co" placeholder="Courier name"><input id="no" placeholder="Tracking number"><button id="save">Save status</button><p id="out" style="white-space:pre-line"></p>
+<script>
+const $=i=>document.getElementById(i);
+async function send(save){const b={password:$('pw').value,id:$('id').value};if(save)Object.assign(b,{status:$('st').value,courier:$('co').value,number:$('no').value});
+$('out').textContent='Please wait...';
+try{const r=await fetch('/.netlify/functions/track',{method:'POST',body:JSON.stringify(b)}),o=await r.json();
+if(!r.ok){$('out').textContent=o.error||'Failed';return}
+if(!save){$('st').value=o.status;$('co').value=o.courier;$('no').value=o.number}
+$('out').textContent=(save?'Saved.\n':'')+`${o.paid?'PAID':'NOT PAID'}: Rs ${o.amount}\n${o.items}\n${o.name}, ${o.phone}\n${o.address}\nStatus: ${o.status}`}catch(e){$('out').textContent='Could not connect.'}}
+$('find').onclick=()=>send(false);$('save').onclick=()=>send(true);
+</script></body></html>
