@@ -6,7 +6,7 @@
 const $=i=>document.getElementById(i);
 async function send(save){const b={password:$('pw').value,id:$('id').value};if(save)Object.assign(b,{status:$('st').value,courier:$('co').value,number:$('no').value});
 $('out').textContent='Please wait...';
-try{const r=await fetch('/.netlify/functions/track',{method:'POST',body:JSON.stringify(b)}),o=await r.json();
+try{const r=await fetch('/track',{method:'POST',body:JSON.stringify(b)}),o=await r.json();
 if(!r.ok){$('out').textContent=o.error||'Failed';return}
 if(!save){$('st').value=o.status;$('co').value=o.courier;$('no').value=o.number}
 $('out').textContent=(save?'Saved.\n':'')+`${o.paid?'PAID':'NOT PAID'}: Rs ${o.amount}\n${o.items}\n${o.name}, ${o.phone}\n${o.address}\nStatus: ${o.status}`}catch(e){$('out').textContent='Could not connect.'}}
