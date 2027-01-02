@@ -16,7 +16,7 @@ export async function onRequest({ request, env }) {
     if (!/^order_[A-Za-z0-9]+$/.test(id)) return reply(400, { error: 'Please check your order ID. It starts with order_' });
     const admin = b.password !== undefined;
     if (admin && !(env.ADMIN_PASSWORD && (await same(b.password, env.ADMIN_PASSWORD)))) return reply(401, { error: 'Wrong password.' });
-    const auth = 'Basic ' + btoa(env.RAZORPAY_KEY_ID + ':' + env.RAZORPAY_KEY_SECRET);
+    const auth = 'Basic ' + btoa(String(env.RAZORPAY_KEY_ID || '').trim() + ':' + String(env.RAZORPAY_KEY_SECRET || '').trim());
     const r = await fetch('https://api.razorpay.com/v1/orders/' + id, { headers: { Authorization: auth } });
     const o = await r.json();
     const n = (r.ok && o.notes) || {};
